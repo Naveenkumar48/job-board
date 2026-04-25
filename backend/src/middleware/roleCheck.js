@@ -1,0 +1,20 @@
+/**
+ * Middleware to check user role(s)
+ * @param  {...string} allowedRoles - Roles permitted to access the route
+ * @returns {Function} Express middleware
+ */
+function roleCheck(...allowedRoles) {
+  return (req, res, next) => {
+    if (!req.user) {
+      return res.status(401).json({ error: 'Authentication required' });
+    }
+
+    if (!allowedRoles.includes(req.user.role)) {
+      return res.status(403).json({ error: 'Forbidden: Insufficient permissions' });
+    }
+
+    next();
+  };
+}
+
+module.exports = roleCheck;

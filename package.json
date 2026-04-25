@@ -1,0 +1,14 @@
+{
+  "name": "job-board",
+  "version": "1.0.0",
+  "description": "Full-Stack Job Board & ATS",
+  "scripts": {
+    "dev": "concurrently \"cd backend && npm run dev\" \"cd frontend && npm run dev\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
